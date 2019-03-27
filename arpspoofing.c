@@ -82,7 +82,10 @@ int main(int argc, char *argv[]) {
             ETHERTYPE_IP, // protocol addr type
             6, // hardware addr size
             4, // protocol addr size
+
+            // test with 2
             1, // operation type (example : 2 for gratuitous ARP)
+
             srchdaddr, // sender hardware addr
             (uint8_t*) &srcipaddr, // sender protocol addr
             desthdaddr, // target hardware addr

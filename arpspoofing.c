@@ -21,7 +21,7 @@ int main(int argc, char *argv[]) {
     }
 
 
-    /* 1 - choosing device */
+    /* 1 - CHOOSING DEVICE */
 
     pcap_if_t *all_dev, *dev;
     char *dev_name;
@@ -53,24 +53,26 @@ int main(int argc, char *argv[]) {
     *(dev_name + strlen(dev_name) - 1) = '\0';
 
 
-    /* 2 - setting up libnet and hardware address */
+    /* 2 - SETTING UP LIBNET AND HARDWARE ADDRESS */
 
     libnet_t *context;
     if ((context = libnet_init(LIBNET_LINK, dev_name, err_buf)) == NULL) {
         errx(1, "%s", err_buf);
     }
 
+    // convert source ip to binary form
     char srcipstring[IP_MAX_SIZE];
     strncpy(srcipstring, argv[1], IP_MAX_SIZE);
     uint32_t srcipaddr;
     inet_pton(AF_INET, srcipstring, &srcipaddr);
 
+    // get hardware addresses
     uint8_t *srchdaddr = (uint8_t*) libnet_get_hwaddr(context);
     uint8_t desthdaddr[6];
-    memset(desthdaddr, 255, 8); // The dest IP adress is ff:ff:ff:ff:ff:ff
+    memset(desthdaddr, 255, 6); // The dest IP adress is ff:ff:ff:ff:ff:ff
 
 
-    /* 3 - inject */
+    /* 3 - INJECT ARP */
 
     int i = 1;
 

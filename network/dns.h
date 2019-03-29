@@ -43,15 +43,41 @@ typedef unsigned int uint32_t;
 // +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 
 struct dns_header {
+    // A 16 bit identifier assigned by the program that
+    // generates any kind of query. this identifier is copied
+    // the corresponding reply and can be used by the requester
+    // to match up replies to outstanding queries
     uint16_t id;
+
+    // Synthesized flags without using bit fields
     uint16_t flags;
+
+    // an unsigned 16 bit integer specifying the number of
+    // entries in the question section
+    uint16_t qd_count;
+
+    // an unsigned 16 bit integer specifying the number of
+    // resource records in the answer question
     uint16_t an_count;
+
+    // an unsigned 16 bit integer specifying the number of name
+    // server resource records in the authority recors section
     uint16_t ns_count;
+
+    // an unsigned 16 bit integer specifying the number of
+    // resource records in the additional records section
     uint16_t ar_count;
 };
 
 typedef struct dns_header dns_header;
 
+/**
+ * transforms the DNS string format to human readable format
+ *  for example, take '\03'www'\04'abc'\03'com'\00' and generate www.abc.com
+ *
+ * \param *buff the buffer in which to write
+ * \param *name the domain name
+ */
 void get_domain_name(char *buff, char *name);
 
 #endif;

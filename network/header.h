@@ -81,8 +81,8 @@ struct udphdr {
 
 FILE *logfile;
 
-void print_ip_packet(const u_char *);
-void print_udp_packet(const u_char *);
-void print_data(const u_char *, int);
+void print_ip_packet(u_char *);
+void print_udp_packet(u_char *);
+void print_data(u_char *, int);
 
 #endif // __HEADER_H_

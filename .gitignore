@@ -1,5 +1,6 @@
-arpspoofing
-arpflooder
-macflooder
+network/inject/arpspoofing
+network/inject/arpflooder
+network/inject/macflooder
+network/sniff/sniff
 *.dSYM
 *.o
